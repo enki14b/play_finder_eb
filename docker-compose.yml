@@ -1,13 +1,13 @@
 services:
   redis:
     image: redis:7
-    container_name: playfindereb_redis
+    container_name: playfinder_eb_redis
     ports:
       - "6379:6379"
 
   backend:
     build: ./backend
-    container_name: playfindereb_backend
+    container_name: playfinder_eb_backend
     ports:
       - "8000:8000"
     environment:
@@ -19,13 +19,3 @@ services:
     volumes:
       - ./backend/app:/app/app  # hot reload for backend code
 
-  frontend:
-    build: ./frontend
-    container_name: playfindereb_frontend
-    ports:
-      - "5173:5173"
-    depends_on:
-      - backend
-    volumes:
-      - ./frontend:/app          # hot reload for frontend code
-      - /app/node_modules        # keep node_modules inside container
